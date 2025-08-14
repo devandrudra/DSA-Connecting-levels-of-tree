@@ -40,7 +40,7 @@ class ConnectLevelOfTree
         inorder(head -> right);
     }
 
-    void ConnectLevels(node* head)
+    void ConnectLevelsUsingLevel(node* head)
     {
         queue<node*> q;
         q.push(head);
@@ -60,6 +60,18 @@ class ConnectLevelOfTree
             if(temp -> right) q.push(temp -> right);
         }
     }
+
+    void ConnectLevelsUsingPreorderTraversal(node* head) // For Complete Binary Tree(ONly)
+    {
+        if(head == NULL) return;
+        if(head -> left) head -> left -> nextright = head -> right;
+        if(head -> right)
+        {
+            head -> nextright? head -> right -> nextright = head -> nextright -> left : head -> right -> nextright = NULL;
+        }
+        ConnectLevelsUsingPreorderTraversal(head -> left);
+        ConnectLevelsUsingPreorderTraversal(head -> right);
+    }
 };
 
 int main()
@@ -67,10 +79,9 @@ int main()
     ConnectLevelOfTree obj;
     node* head = obj.construction();
     obj.inorder(head);
-    obj.ConnectLevels(head);
+    obj.ConnectLevelsUsingPreorderTraversal(head);
     cout << head -> left -> nextright -> data << endl;
     cout << head -> left -> nextright -> data << endl;
     cout << head -> left -> right -> nextright -> data << endl;
-    
     return 0;
 }
